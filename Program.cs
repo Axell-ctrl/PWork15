@@ -27,7 +27,7 @@ namespace Практическая_работа__15
             FileStream fwriter = new FileStream(filepath, FileMode.Create);//создание файла
             StreamWriter writer = new StreamWriter(fwriter);//открытие потока для записи текста
 
-            for (int i = 0; i < count; i++)//
+            for (int i = 0; i < count; i++)
             {
                 double number = rnd.Next(-500, 1012) / 100.0;//генерация чисел в диапазоне от 5.00 до 10.11
                 writer.Write(number + " ");//запись в файл через пробел
