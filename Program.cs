@@ -1,4 +1,4 @@
-﻿//**************************************************************************************************************************************************************
+//**************************************************************************************************************************************************************
 //*Практическая работа №15                                                                                                                                     *
 //*Сделал Егоров Н.Н, группа 2-ИСП                                                                                                                             *
 //*Задание: Заполнить файл n числами [-5.00, 10.11]. Вывести содержимое файла на экран, найти наименьший чётный элемент m, увеличить на m исходные значения.   *
@@ -14,36 +14,18 @@ namespace Практическая_работа__15
 {
     internal class Program
     {
-        static void HandleError(FormatException fex)//функция с сообщением об исключении FormatException (входная строка имела неправильный формат)
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"Что-то пошло не так! Ошибка: {fex.Message} Попробуйте ещё раз.");//Вывод текста с помощью интерполяции: Что-то пошло не так! Ошибка: Входная строка имела неправильный формат. 
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        static void HandleError(OverflowException ofex)//функция с сообщением об исключении OverflowException (Значение было недопустимо малым или недопустимо большим для Int32)
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"Что-то пошло не так! Ошибка: {ofex.Message} Попробуйте ещё раз.");//Вывод текста с помощью интерполяции: Что-то пошло не так! Ошибка: Значение было недопустимо малым или недопустимо большим для Int32.
-            Console.ForegroundColor = ConsoleColor.White;
-        }
         static void HandleError(Exception ex)//функция с сообщением об исключении Exception (все ошибки в целом)
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"Что-то пошло не так! Ошибка: {ex.Message} Попробуйте ещё раз.");//Вывод текста с помощью интерполяции: Что-то пошло не так! Ошибка: сообщение об ошибке.
             Console.ForegroundColor = ConsoleColor.White;
         }
-        static void HandleError(IOException IOex)
-        {
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"Что-то пошло не так! Ошибка: {IOex.Message} Попробуйте ещё раз.");//Вывод текста с помощью интерполяции: Что-то пошло не так! Ошибка: сообщение об ошибке.
-            Console.ForegroundColor = ConsoleColor.White;
-        }
         static void WriterFile(uint count, string filepath)
         {
             Random rnd = new Random();
 
-            FileStream f = new FileStream(filepath, FileMode.Create);//создание файла
-            StreamWriter writer = new StreamWriter(f);//открытие потока для записи текста
+            FileStream fwriter = new FileStream(filepath, FileMode.Create);//создание файла
+            StreamWriter writer = new StreamWriter(fwriter);//открытие потока для записи текста
 
             for (int i = 0; i < count; i++)//
             {
@@ -60,8 +42,8 @@ namespace Практическая_работа__15
             bool found = false;//логическая переменная, которая показывает найден ли наименьший чётный элемент   
             Console.WriteLine($"--- Содержимое файла {filepath} ---");
 
-            FileStream ff = new FileStream(filepath, FileMode.Open);//открытие файла по указанному пути
-            StreamReader reader = new StreamReader(ff);//создание объекта StreamReader для чтения данных из потока
+            FileStream freader = new FileStream(filepath, FileMode.Open);//открытие файла по указанному пути
+            StreamReader reader = new StreamReader(freader);//создание объекта StreamReader для чтения данных из потока
 
             while ((tempStr = reader.ReadLine()) != null)//цикл до того момента, пока не будет достигнут конец файла
             {
