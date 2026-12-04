@@ -47,7 +47,6 @@ namespace Практическая_работа__15
 
             while ((tempStr = reader.ReadLine()) != null)//цикл до того момента, пока не будет достигнут конец файла
             {
-                tempStr = tempStr.Trim();//удаление пробелов в начале и конце строки
                 string[] text = tempStr.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);//разделение строки на массив с удалением пустых элементов
                 for (int i = 0; i < text.Length; i++)
                 {
