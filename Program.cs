@@ -73,7 +73,7 @@ namespace Практическая_работа__15
                 for (int i = 0; i < arrRead.Length; i++)
                 {
                     arrRead[i] += min;
-                    Console.Write(arrRead[i] + " ");
+                    Console.Write(Math.Round(arrRead[i], 2) + " ");
                 }
                 Console.WriteLine();
             }
@@ -97,6 +97,13 @@ namespace Практическая_работа__15
                 {
                     Console.Write("Укажите путь сохранения файла: ");
                     string filepath = Console.ReadLine();
+                    if (filepath == String.Empty)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Вы не указали путь сохранения файла. Попробуйте ещё раз!");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        continue;
+                    }
                     Console.Write("Введите количество чисел в файле: ");
                     uint count = UInt32.Parse(Console.ReadLine());
                     WriterFile(count, filepath);
@@ -105,14 +112,15 @@ namespace Практическая_работа__15
                 catch (FormatException fex)
                 {
                     HandleError(fex);
+                    continue;
                 }
                 catch (OverflowException ofex)
                 {
                     HandleError(ofex);
                 }
-                catch (IOException IOex)
+                catch (IOException ioex)
                 {
-                    HandleError(IOex);
+                    HandleError(ioex);
                 }
                 catch (Exception ex)
                 {
