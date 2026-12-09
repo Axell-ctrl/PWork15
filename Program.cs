@@ -93,39 +93,62 @@ namespace Практическая_работа__15
 
             while (true)
             {
-                try
+                string filepath = "";
+
+                while (true)
                 {
                     Console.Write("Укажите путь сохранения файла: ");
-                    string filepath = Console.ReadLine();
-                    if (filepath == String.Empty)
+                    filepath = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(filepath))
                     {
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Вы не указали путь сохранения файла. Попробуйте ещё раз!");
                         Console.ForegroundColor = ConsoleColor.White;
                         continue;
                     }
-                    Console.Write("Введите количество чисел в файле: ");
-                    uint count = UInt32.Parse(Console.ReadLine());
+                    break;
+                }
+
+                uint count = 0;
+
+                while (true)
+                {
+                    try
+                    {
+                        Console.Write("Введите количество чисел в файле: ");
+                        count = UInt32.Parse(Console.ReadLine());
+                        break;
+                    }
+                    catch (FormatException fex)
+                    {
+                        HandleError(fex);
+                    }
+                    catch (OverflowException ofex)
+                    {
+                        HandleError(ofex);
+                    }
+                    catch (Exception ex)
+                    {
+                        HandleError(ex);
+                    }
+                }
+
+                try
+                {
                     WriterFile(count, filepath);
                     ReaderFile(count, filepath);
-                }
-                catch (FormatException fex)
-                {
-                    HandleError(fex);
-                    continue;
-                }
-                catch (OverflowException ofex)
-                {
-                    HandleError(ofex);
                 }
                 catch (IOException ioex)
                 {
                     HandleError(ioex);
+                    continue;
                 }
                 catch (Exception ex)
                 {
                     HandleError(ex);
+                    continue;
                 }
+
                 while (true)
                 {
                     try
@@ -162,6 +185,7 @@ namespace Практическая_работа__15
                         HandleError(ex);
                     }
                 }
+
                 if (exitProgram == true)
                     break;
             }
