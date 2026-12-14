@@ -14,7 +14,7 @@ namespace Практическая_работа__15
 {
     internal class Program
     {
-        static void HandleError(Exception ex)//функция с сообщением об исключении Exception (все ошибки в целом)
+        static void HandleError(Exception ex)//функция с сообщением об исключении Exception
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"Что-то пошло не так! Ошибка: {ex.Message} Попробуйте ещё раз.");//Вывод текста с помощью интерполяции: Что-то пошло не так! Ошибка: сообщение об ошибке.
@@ -22,7 +22,7 @@ namespace Практическая_работа__15
         }
         static void WriterFile(uint count, string filepath)
         {
-            Random rnd = new Random();
+            Random rnd = new Random();//создание генератора случайных чисел
 
             FileStream fwriter = new FileStream(filepath, FileMode.Create);//создание файла
             StreamWriter writer = new StreamWriter(fwriter);//открытие потока для записи текста
@@ -117,6 +117,13 @@ namespace Практическая_работа__15
                     {
                         Console.Write("Введите количество чисел в файле: ");
                         count = UInt32.Parse(Console.ReadLine());
+                        if (count == 0)
+                        {
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.WriteLine("Количество чисел не может быть равно 0. Попробуйте ещё раз.");
+                            Console.ForegroundColor = ConsoleColor.White;
+                            continue;
+                        }
                         break;
                     }
                     catch (FormatException fex)
@@ -141,12 +148,10 @@ namespace Практическая_работа__15
                 catch (IOException ioex)
                 {
                     HandleError(ioex);
-                    continue;
                 }
                 catch (Exception ex)
                 {
                     HandleError(ex);
-                    continue;
                 }
 
                 while (true)
