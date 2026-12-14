@@ -14,32 +14,32 @@ namespace Практическая_работа__15
 {
     internal class Program
     {
-        static void HandleError(Exception ex)//функция с сообщением об исключении Exception
+        static void HandleError(Exception ex)
         {
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine($"Что-то пошло не так! Ошибка: {ex.Message} Попробуйте ещё раз.");//Вывод текста с помощью интерполяции: Что-то пошло не так! Ошибка: сообщение об ошибке.
+            Console.WriteLine($"Что-то пошло не так! Ошибка: {ex.Message} Попробуйте ещё раз.");
             Console.ForegroundColor = ConsoleColor.White;
         }
         static void WriterFile(uint count, string filepath)
         {
-            Random rnd = new Random();//создание генератора случайных чисел
+            Random rnd = new Random();
 
             FileStream fwriter = new FileStream(filepath, FileMode.Create);//создание файла
             StreamWriter writer = new StreamWriter(fwriter);//открытие потока для записи текста
 
             for (int i = 0; i < count; i++)
             {
-                double number = rnd.Next(-500, 1012) / 100.0;//генерация чисел в диапазоне от 5.00 до 10.11
-                writer.Write(number + " ");//запись в файл через пробел
+                double number = rnd.Next(-500, 1012) / 100.0;
+                writer.Write(number + " ");
             }
-            writer.Close();//закрытие потока
+            writer.Close();//закрытие потока записи
         }
         static void ReaderFile(uint count, string filepath)
         {
-            double[] arrRead = new double[count];//массив, количество элементов которого зависит от введённого числа пользователем (count)
-            string tempStr;//переменная для хранения считанной с файла строки
-            double min = 0;//переменная наименьшего чётного элемента m       
-            bool found = false;//логическая переменная, которая показывает найден ли наименьший чётный элемент   
+            double[] arrRead = new double[count];
+            string tempStr;
+            double min = 0;      
+            bool found = false;  
             Console.WriteLine($"--- Содержимое файла {filepath} ---");
 
             FileStream freader = new FileStream(filepath, FileMode.Open);//открытие файла по указанному пути
@@ -47,15 +47,16 @@ namespace Практическая_работа__15
 
             while ((tempStr = reader.ReadLine()) != null)//цикл до того момента, пока не будет достигнут конец файла
             {
+                tempStr = tempStr.Trim();
                 string[] text = tempStr.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);//разделение строки на массив с удалением пустых элементов
                 for (int i = 0; i < text.Length; i++)
                 {
-                    arrRead[i] = Double.Parse(text[i]);// преобразование строкового представления числа в вещественный тип double и запись в массив
-                    Console.Write(arrRead[i] + " ");//вывод считанного исходного числа в строку через пробел
+                    arrRead[i] = Double.Parse(text[i]);
+                    Console.Write(arrRead[i] + " ");
 
                     if ((int)arrRead[i] % 2 == 0)//проверка числа на чётность
                     {
-                        if (found == false || arrRead[i] < min)//проверка числа на первое чётное или минимальное чётное
+                        if (found == false || arrRead[i] < min)
                         {
                             min = arrRead[i];
                             found = true;
@@ -63,13 +64,13 @@ namespace Практическая_работа__15
                     }
                 }
             }
-            reader.Close();//закрытие потока
+            reader.Close();//закрытие потока чтения
             Console.WriteLine();
 
             if (found == true)
             {
-                Console.WriteLine($"Минимальное чётное значение m = {min}");
-                Console.Write("Числа после увеличения на m: ");
+                Console.WriteLine($"\nМинимальное чётное значение m (по целой части) = {min}");
+                Console.Write("\nЧисла после увеличения на m: ");
                 for (int i = 0; i < arrRead.Length; i++)
                 {
                     arrRead[i] += min;
@@ -94,23 +95,7 @@ namespace Практическая_работа__15
             while (true)
             {
                 string filepath = "";
-
-                while (true)
-                {
-                    Console.Write("Укажите путь сохранения файла: ");
-                    filepath = Console.ReadLine();
-                    if (string.IsNullOrWhiteSpace(filepath))
-                    {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("Вы не указали путь сохранения файла. Попробуйте ещё раз!");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        continue;
-                    }
-                    break;
-                }
-
                 uint count = 0;
-
                 while (true)
                 {
                     try
@@ -120,7 +105,7 @@ namespace Практическая_работа__15
                         if (count == 0)
                         {
                             Console.ForegroundColor = ConsoleColor.Red;
-                            Console.WriteLine("Количество чисел не может быть равно 0. Попробуйте ещё раз.");
+                            Console.WriteLine("Количество чисел не может быть равно 0. Попробуйте ещё раз!");
                             Console.ForegroundColor = ConsoleColor.White;
                             continue;
                         }
@@ -138,6 +123,20 @@ namespace Практическая_работа__15
                     {
                         HandleError(ex);
                     }
+                }
+
+                while (true)
+                {
+                    Console.Write("Укажите путь сохранения файла: ");
+                    filepath = Console.ReadLine();
+                    if (string.IsNullOrWhiteSpace(filepath))
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("Вы не указали путь сохранения файла. Попробуйте ещё раз!");
+                        Console.ForegroundColor = ConsoleColor.White;
+                        continue;
+                    }
+                    break;
                 }
 
                 try
